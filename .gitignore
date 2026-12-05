@@ -11,10 +11,12 @@ venv/
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
-# Raw audio & intermediate processed datasets (excluded from GitHub / Streamlit Cloud)
+# Raw audio & intermediate processed datasets (keep final feature CSVs tracked)
 dataset/raw/
-dataset/processed/
 dataset/features/
+dataset/processed/*
+!dataset/processed/train_features.csv
+!dataset/processed/test_features.csv
 
 # OS & editor files
 .DS_Store
