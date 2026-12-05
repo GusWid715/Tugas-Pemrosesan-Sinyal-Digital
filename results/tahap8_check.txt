@@ -1,0 +1,31 @@
+============================================================
+VALIDASI TAHAP 8: MODUL INFERENSI & CLI PREDICT.PY
+============================================================
+Waktu Eksekusi   : 2026-12-05 11:40:12
+Versi Python     : 3.13.2
+
+--- 1. Uji Paritas Eksak terhadap Evaluasi Hold-Out (n = 20) ---
+[OK] Paritas pred_label : 20/20 cocok 100% dengan test_predictions.csv
+[OK] Paritas probabilitas: prob_hiburan & prob_upacara cocok eksak (atol=1e-6)
+[OK] Rata-rata inferensi : 0.1514 detik/berkas
+[INFO] Peringatan margin : 4 dari 20 berkas memiliki margin < 0.10
+
+--- 2. Uji Verifikasi CLI predict.py (--json) ---
+[OK] CLI exit code      : 0 pada berkas angklungklentangan_008.wav
+[OK] JSON valid & cocok : pred=Upacara (label=1), prob_hib=0.2715
+
+--- 3. Uji Kasus Batas (Edge Cases) ---
+[OK] Edge-case hilang   : FileNotFoundError terangkat dengan tepat
+[OK] Edge-case korup    : ValueError terangkat dengan tepat
+[OK] Edge-case senyap   : ValueError terangkat dengan proteksi amplitudo nol
+[OK] Edge-case 5 detik  : pred=Upacara, sum(proba)=1.0, peringatan durasi pendek aktif
+[OK] Edge-case 35 detik : pred=Upacara, sum(proba)=1.0, peringatan durasi panjang aktif
+[OK] Pembersihan temp   : seluruh 4 berkas sementara terhapus bersih
+
+--- 4. Audit Kebersihan Kode & Integritas Artefak ---
+[OK] Kebersihan kode    : 0 '# TODO' pada src/inference.py dan predict.py
+[OK] Integritas artefak : rf_pipeline.joblib & 3 file results/evaluation/ utuh (>0 B)
+
+============================================================
+STATUS TAHAP 8: PASS
+============================================================

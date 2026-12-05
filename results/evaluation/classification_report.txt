@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+     Hiburan     0.6667    0.8000    0.7273        10
+     Upacara     0.7500    0.6000    0.6667        10
+
+    accuracy                         0.7000        20
+   macro avg     0.7083    0.7000    0.6970        20
+weighted avg     0.7083    0.7000    0.6970        20

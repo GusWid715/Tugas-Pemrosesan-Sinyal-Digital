@@ -1,0 +1,62 @@
+{
+  "n_test_samples": 20,
+  "classes": [
+    "Hiburan",
+    "Upacara"
+  ],
+  "confusion_matrix": [
+    [
+      8,
+      2
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "cm_components": {
+    "tn": 8,
+    "fp": 2,
+    "fn": 4,
+    "tp": 6
+  },
+  "holdout": {
+    "accuracy": 0.7,
+    "precision_macro": 0.7083333333333333,
+    "recall_macro": 0.7,
+    "f1_macro": 0.696969696969697
+  },
+  "per_class": {
+    "Hiburan": {
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "f1_score": 0.7272727272727273,
+      "support": 10
+    },
+    "Upacara": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1_score": 0.6666666666666666,
+      "support": 10
+    }
+  },
+  "cv_best": {
+    "cv_folds": 10,
+    "train_f1_macro": 0.9989579855451208,
+    "accuracy": 0.853125,
+    "precision_macro": 0.8703274827130663,
+    "recall_macro": 0.8514583333333334,
+    "f1_macro": 0.8483720319987,
+    "f1_macro_std": 0.1131547686758709
+  },
+  "generalization_gap": {
+    "cv_minus_holdout": {
+      "accuracy": 0.15312500000000007,
+      "precision_macro": 0.161994149379733,
+      "recall_macro": 0.15145833333333347,
+      "f1_macro": 0.15140233502900302
+    },
+    "train_minus_holdout_f1_macro": 0.3019882885754238,
+    "train_minus_cv_f1_macro": 0.1505859535464208
+  }
+}

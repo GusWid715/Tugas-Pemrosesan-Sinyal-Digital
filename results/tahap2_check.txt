@@ -1,0 +1,43 @@
+============================================================
+VALIDASI TAHAP 2: PREPROCESSING & STRATIFIED SPLIT
+============================================================
+Waktu Eksekusi   : 2026-12-05 11:00:06
+Versi Python     : 3.13.2
+LABEL_MAP        : {'Hiburan': 0, 'Upacara': 1}
+
+--- 1. Uji scan_dataset() ---
+[OK] Total berkas    : 100 (Hiburan=50, Upacara=50)
+[OK] Missing values  : 0
+[OK] file_id unik    : 100
+
+--- 2. Uji split_dataset() & save_split_metadata() ---
+[OK] Rasio split     : Latih=80 (40 Hiburan, 40 Upacara) | Uji=20 (10 Hiburan, 10 Upacara)
+[OK] Anti leakage    : irisan file_id=0, irisan file_path=0
+[OK] Reprodusibilitas: urutan file_id identik 100% pada 2 pemanggilan
+[OK] CSV tersimpan   : train_metadata.csv (80 baris), test_metadata.csv (20 baris)
+
+Tabel Distribusi Subtipe (Latih vs Uji):
+                                latih  uji  total
+class_label subtipe                              
+Hiburan     pertunjukan            19    6     25
+            tari                   21    4     25
+Upacara     angklungklentangan      6    4     10
+            genderwayang            8    2     10
+            gonggede                8    2     10
+            selonding               9    1     10
+            semarapagulingan        9    1     10
+
+--- 3. Uji load_and_normalize_audio() pada 100 Berkas Asli ---
+[OK] Total berkas teruji : 100 file (0 NaN, 0 Inf, float32, mono)
+[OK] Waktu proses 100wav : 3.57 detik (0.0357 dtk/file)
+[OK] Panjang sinyal unik : [661500] (target=661500)
+[OK] Amplitudo global    : min=-1.000000, max=1.000000
+
+--- 4. Uji Kasus Batas (Edge-Case Unit Tests) ---
+[OK] Edge-case sinyal senyap : 0 NaN, seluruh sampel tetap 0.0 (float32)
+[OK] Edge-case sinyal 1 dtk  : len=661500, zero-padding kanan valid, peak=1.0
+[OK] Pembersihan file temp   : berkas .wav sementara telah dihapus
+
+============================================================
+STATUS TAHAP 2: PASS
+============================================================

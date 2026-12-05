@@ -1,0 +1,56 @@
+============================================================
+VALIDASI TAHAP 1: STRUKTUR, KONFIGURASI, DAN LINGKUNGAN
+============================================================
+Waktu Eksekusi   : 2026-12-05 11:59:17
+Versi Python     : 3.13.2
+Python Executable: C:\Program Files\Python313\python.exe
+
+--- 1. Verifikasi Pustaka Wajib ---
+[OK] numpy       : 2.2.6
+[OK] pandas      : 2.3.0
+[OK] scipy       : 1.15.3
+[OK] librosa     : 0.10.1
+[OK] soundfile   : 0.12.1
+[OK] matplotlib  : 3.10.3
+[OK] sklearn     : 1.7.0
+[OK] joblib      : 1.5.1
+
+--- 2. Verifikasi Struktur Direktori ---
+[OK] Direktori tersedia : dataset/raw/Hiburan/
+[OK] Direktori tersedia : dataset/raw/Upacara/
+[OK] Direktori tersedia : dataset/processed/
+[OK] Direktori tersedia : notebooks/
+[OK] Direktori tersedia : src/
+[OK] Direktori tersedia : checks/
+[OK] Direktori tersedia : models/
+[OK] Direktori tersedia : results/figures/
+
+--- 3. Verifikasi File Wajib & Kerangka Modul ---
+[OK] File tersedia      : CONTEXT.md
+[OK] File tersedia      : src/config.py
+[OK] File tersedia      : notebooks/eda_gamelan_bali.ipynb
+[OK] File tersedia      : requirements.txt
+[OK] File tersedia      : .gitignore
+[OK] File tersedia      : src/__init__.py
+[OK] File tersedia      : src/preprocessing.py
+[OK] File tersedia      : src/augmentation.py
+[OK] File tersedia      : src/features.py
+[OK] File tersedia      : src/model.py
+[OK] File tersedia      : src/evaluation.py
+[OK] File tersedia      : train.py
+
+--- 4. Verifikasi Konstanta src/config.py ---
+[OK] Seluruh 28 konstanta baku tervalidasi tepat (0 duplikat).
+[OK] Seluruh 17 simbol impor notebook EDA cocok 100%.
+
+--- 5. Verifikasi Integritas Dataset Audio Mentah ---
+[OK] Kelas Hiburan : 50 berkas .wav
+[OK] Kelas Upacara : 50 berkas .wav
+[OK] Total berkas   : 100 berkas .wav
+[OK] Berkas rusak   : 0 file
+[OK] Durasi < 30.0s : 0 file (rentang: 30.0158s - 30.0408s)
+[INFO] Sample rate  : {44100: 17, 48000: 83}
+
+============================================================
+STATUS TAHAP 1: PASS
+============================================================

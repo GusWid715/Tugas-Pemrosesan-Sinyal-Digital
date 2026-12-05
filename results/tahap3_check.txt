@@ -1,0 +1,30 @@
+============================================================
+VALIDASI TAHAP 3: AUGMENTASI KHUSUS DATA LATIH
+============================================================
+Waktu Eksekusi   : 2026-12-05 11:08:15
+Versi Python     : 3.13.2
+Tipe Augmentasi  : ['original', 'noise', 'stretch_0.8', 'stretch_1.2']
+
+--- 1. Uji Manifest Augmentasi & Anti Data Leakage ---
+[OK] Total manifest  : 320 baris (Hiburan=160, Upacara=160)
+[OK] Grup & ID unik  : file_id unik=80 (x4 lengkap), sample_id unik=320
+[OK] Anti leakage    : irisan file_id latih vs uji=0, uji tetap murni=20 file
+[OK] CSV tersimpan   : train_augmented_metadata.csv (320 baris)
+
+--- 2. Uji Reprodusibilitas augment_single_audio() ---
+[OK] Reprodusibilitas: 4/4 variasi identik 100% (np.array_equal) pada pertunjukan_016
+
+--- 3. Uji Integritas 320 Sinyal & Benchmark 80 Berkas Latih ---
+[OK] Total sinyal teruji : 320 variasi (0 NaN, 0 Inf, 1D float32)
+[OK] Waktu augmentasi    : 29.49 detik total (0.3686 dtk/file)
+[OK] Rata-rata RMS derau : 0.005000 (target NOISE_AMP=0.005)
+
+Audit Panjang & Rentang Amplitudo Global per Tipe Augmentasi:
+  - original    : len=661500        | min=-1.000000 | max=+1.000000 | max_abs=1.000000 | >1.0: 0/80 file
+  - noise       : len=661500        | min=-1.014285 | max=+1.009198 | max_abs=1.014285 | >1.0: 47/80 file
+  - stretch_0.8 : len=826875        | min=-1.232287 | max=+1.223770 | max_abs=1.232287 | >1.0: 6/80 file
+  - stretch_1.2 : len=551250        | min=-1.130155 | max=+1.214746 | max_abs=1.214746 | >1.0: 4/80 file
+
+============================================================
+STATUS TAHAP 3: PASS
+============================================================

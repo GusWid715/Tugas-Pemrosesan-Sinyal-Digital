@@ -1,0 +1,63 @@
+============================================================
+VALIDASI TAHAP 6: EVALUASI HOLD-OUT TEST & VISUALISASI
+============================================================
+Waktu Eksekusi   : 2026-12-05 11:26:56
+Versi Python     : 3.13.2
+
+--- 1. Verifikasi Integritas Sebelum Evaluasi Hold-Out ---
+[OK] Model dimuat      : rf_pipeline.joblib
+[OK] Dimensi data uji  : X_test=(20, 27), y_test=20 (Hiburan=10, Upacara=10)
+[OK] Anti data leakage : irisan file_id latih vs uji=0
+
+--- 2. Eksekusi Evaluasi Hold-Out & Validasi Matematis ---
+[OK] Validasi matematis : TP+TN+FP+FN=20, akurasi manual=0.7000, sum(proba)=1.0
+[OK] Artefak tabel      : evaluation_metrics.json, test_predictions.csv, classification_report.txt (>0 B)
+[OK] 6 Grafik evaluasi  : tersimpan lengkap di results\evaluation\figures
+[OK] Isolasi grafik EDA : results/figures/ utuh (9 berkas tidak tercampur)
+
+--- 3. Ringkasan Hasil Hold-Out Test & Perbandingan CV ---
+Confusion Matrix (Hold-Out Test, n = 20):
+                Pred_Hiburan  Pred_Upacara
+Aktual_Hiburan             8             2
+Aktual_Upacara             4             6
+
+Perbandingan 10-Fold GroupKFold CV vs Hold-Out Test:
+           metrik  cv_10fold  holdout_test  gap_cv_minus_ho
+         Accuracy     0.8531        0.7000           0.1531
+Precision (Macro)     0.8703        0.7083           0.1620
+   Recall (Macro)     0.8515        0.7000           0.1515
+ F1-Score (Macro)     0.8484        0.6970           0.1514
+Train CV F1-Macro             : 0.9990
+Gap Train - CV (F1-Macro)     : +0.1506
+Gap Train - HoldOut (F1-Macro): +0.3020
+
+Classification Report (Hold-Out Test):
+              precision    recall  f1-score   support
+
+     Hiburan     0.6667    0.8000    0.7273        10
+     Upacara     0.7500    0.6000    0.6667        10
+
+    accuracy                         0.7000        20
+   macro avg     0.7083    0.7000    0.6970        20
+weighted avg     0.7083    0.7000    0.6970        20
+
+Daftar Berkas Salah Klasifikasi (6 dari 20 data uji):
+             file_id          subtipe class_label pred_class  prob_hiburan  prob_upacara
+        gonggede_008         gonggede     Upacara    Hiburan        0.5311        0.4689
+        gonggede_006         gonggede     Upacara    Hiburan        0.5175        0.4825
+     pertunjukan_019      pertunjukan     Hiburan    Upacara        0.4438        0.5562
+     pertunjukan_011      pertunjukan     Hiburan    Upacara        0.4533        0.5467
+semarapagulingan_004 semarapagulingan     Upacara    Hiburan        0.6071        0.3929
+       selonding_005        selonding     Upacara    Hiburan        0.5005        0.4995
+
+Daftar 6 Grafik Evaluasi Tersimpan (results/evaluation/figures/):
+  - 01_confusion_matrix.png        :   126.4 KB (129403 bytes)
+  - 02_cv_vs_holdout.png           :   142.5 KB (145901 bytes)
+  - 03_per_class_metrics.png       :   106.2 KB (108716 bytes)
+  - 04_gridsearch_tuning.png       :   339.2 KB (347386 bytes)
+  - 05_feature_importances.png     :   364.4 KB (373184 bytes)
+  - 06_akurasi_per_subtipe.png     :   216.0 KB (221162 bytes)
+
+============================================================
+STATUS TAHAP 6: PASS
+============================================================

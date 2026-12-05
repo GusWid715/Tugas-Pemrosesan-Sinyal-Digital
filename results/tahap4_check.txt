@@ -1,0 +1,39 @@
+============================================================
+VALIDASI TAHAP 4: EKSTRAKSI 27 FITUR JALUR PARALEL
+============================================================
+Waktu Eksekusi   : 2026-12-05 11:12:13
+Versi Python     : 3.13.2
+
+--- 1. Uji Unit Isolasi Jalur Paralel & Reprodusibilitas ---
+[OK] Jumlah nama fitur : 27 (mfcc_mean_1..rms_mean)
+[OK] Pre-emphasis FIR  : len=661500, dtype=float32
+[OK] Isolasi jalur RMS : rms_raw=0.093562 == feat[-1]=0.093562 != rms_pre=0.034702
+[OK] Reprodusibilitas  : 27/27 fitur identik 100% pada pertunjukan_016
+
+--- 2. Ekstraksi Fitur Penuh & Validasi Integritas Dataset ---
+[OK] Waktu ekstraksi latih : 36.84 detik (320 sampel, 0.1151 dtk/sampel)
+[OK] Waktu ekstraksi uji   : 1.27 detik (20 sampel, 0.0637 dtk/sampel)
+[OK] Dimensi DataFrame     : train=(320, 34), test=(20, 34)
+[OK] Integritas numerik    : 0 NaN, 0 Inf, 0 fitur varians nol (latih & uji)
+[OK] Selaras manifest      : 320/320 sample_id & file_id cocok 100%, irisan latih-uji=0
+[OK] CSV tersimpan & valid : train_features.csv (320, 34), test_features.csv (20, 34)
+
+--- 3. Audit Statistik Skala Fitur & Dampak Augmentasi (Data Latih) ---
+Rentang Skala Fitur Utama (Data Latih, n=320):
+      fitur       min    median      max     iqr
+mfcc_mean_1 -185.4915 -112.3281 -68.1157 32.9226
+mfcc_mean_2  -24.2126    7.5855  62.3502 20.7909
+ mfcc_std_1   10.8006   25.0327  58.0753 17.4486
+   rms_mean    0.0452    0.1340   0.2597  0.0624
+
+Perbandingan rms_mean per Tipe Augmentasi (Data Latih):
+             count      mean       std       min       max
+aug_type                                                  
+original        80  0.162928  0.045385  0.066904  0.259696
+noise           80  0.163053  0.045325  0.067219  0.259741
+stretch_0.8     80  0.111646  0.031480  0.046477  0.182979
+stretch_1.2     80  0.110350  0.030906  0.045188  0.178843
+
+============================================================
+STATUS TAHAP 4: PASS
+============================================================

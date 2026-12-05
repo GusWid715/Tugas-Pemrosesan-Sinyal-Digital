@@ -1,0 +1,77 @@
+============================================================
+VALIDASI TAHAP 5: PIPELINE, GROUPKFOLD CV, & GRIDSEARCH
+============================================================
+Waktu Eksekusi   : 2026-12-05 11:18:31
+Versi Python     : 3.13.2
+
+--- 1. Verifikasi Pemuatan Fitur Latih (Isolasi Data Uji) ---
+[OK] Dimensi latih  : X_train=(320, 27), y_train=320, grup unik=80
+[OK] Isolasi uji    : test_features.csv tidak dibuka/digunakan pada Tahap 5
+
+--- 2. Audit Integritas GroupKFold (n_splits=10) ---
+[OK] Integritas 10 fold : 0 irisan file_id, tiap fold latih=72 file (288), val=8 file (32)
+
+Distribusi Kelas pada Setiap Lipatan Validasi (GroupKFold):
+   fold  hib_files  upa_files  hib_samples  upa_samples  total_val
+Fold 01          5          3           20           12         32
+Fold 02          4          4           16           16         32
+Fold 03          4          4           16           16         32
+Fold 04          4          4           16           16         32
+Fold 05          4          4           16           16         32
+Fold 06          4          4           16           16         32
+Fold 07          4          4           16           16         32
+Fold 08          4          4           16           16         32
+Fold 09          3          5           12           20         32
+Fold 10          4          4           16           16         32
+
+--- 3. Eksekusi GridSearchCV & Validasi Pipeline Terbaik ---
+[OK] Waktu GridSearchCV : 10.14 detik (12 kombinasi x 10 fold = 120 fit + 1 refit)
+[OK] Struktur Pipeline  : ['scaler', 'rf'], max_features='sqrt', n_features_in=27
+[OK] Atribut RobustScaler: center_ (27) & scale_ (27) valid tanpa NaN/Inf
+[INFO] Seri peringkat 1 : Ditemukan 3 kombinasi dengan mean_test_f1_macro=0.848372
+
+--- 4. Validasi Penyimpanan Artefak & Serialisasi Joblib ---
+[OK] Model tersimpan    : rf_pipeline.joblib (854.7 KB)
+[OK] Verifikasi joblib  : prediksi model muat ulang identik 100% (np.array_equal)
+[OK] CSV CV tersimpan   : cv_grid_results.csv (12 baris)
+
+--- 5. Hasil Lengkap 12 Kombinasi Hyperparameter & Feature Importances ---
+Tabel Ringkasan 12 Kombinasi GridSearchCV (GroupKFold 10-Fold):
+ rank  n_est depth  leaf  train_f1  val_f1  std_f1  val_acc  val_prec  val_rec
+    1    300  None     5    0.9990  0.8484  0.1132   0.8531    0.8703   0.8515
+    1    300    10     5    0.9990  0.8484  0.1132   0.8531    0.8703   0.8515
+    1    300    20     5    0.9990  0.8484  0.1132   0.8531    0.8703   0.8515
+    4    300    10     1    1.0000  0.8453  0.1316   0.8500    0.8622   0.8483
+    5    300  None     1    1.0000  0.8424  0.1337   0.8469    0.8587   0.8458
+    5    300    20     1    1.0000  0.8424  0.1337   0.8469    0.8587   0.8458
+    7    100  None     5    0.9986  0.8294  0.1154   0.8344    0.8511   0.8352
+    7    100    10     5    0.9986  0.8294  0.1154   0.8344    0.8511   0.8352
+    7    100    20     5    0.9986  0.8294  0.1154   0.8344    0.8511   0.8352
+   10    100  None     1    1.0000  0.8290  0.1317   0.8344    0.8521   0.8340
+   10    100    10     1    1.0000  0.8290  0.1317   0.8344    0.8521   0.8340
+   10    100    20     1    1.0000  0.8290  0.1317   0.8344    0.8521   0.8340
+
+Best Params          : {'rf__max_depth': None, 'rf__min_samples_leaf': 5, 'rf__n_estimators': 300}
+Best CV F1-Macro     : 0.8484 +/- 0.1132
+Best Train F1-Macro  : 0.9990
+Best CV Accuracy     : 0.8531
+Best CV Precision    : 0.8703
+Best CV Recall       : 0.8515
+
+Top 10 Feature Importances (Model Final):
+ rank        fitur  importance
+    1   mfcc_std_8    0.155779
+    2 mfcc_mean_12    0.129563
+    3  mfcc_mean_6    0.106942
+    4  mfcc_mean_2    0.075298
+    5  mfcc_mean_5    0.057701
+    6  mfcc_mean_7    0.051799
+    7   mfcc_std_6    0.037718
+    8   mfcc_std_1    0.030726
+    9  mfcc_std_10    0.029835
+   10   mfcc_std_4    0.029324
+Peringkat spesifik rms_mean: Rank #26 dari 27 (importance=0.010978)
+
+============================================================
+STATUS TAHAP 5: PASS
+============================================================

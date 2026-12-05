@@ -1,0 +1,23 @@
+# Python bytecode & caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Raw audio & intermediate processed datasets (excluded from GitHub / Streamlit Cloud)
+dataset/raw/
+dataset/processed/
+dataset/features/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
