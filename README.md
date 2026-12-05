@@ -1,6 +1,9 @@
 # Klasifikasi Fungsionalitas Gamelan Bali Menggunakan Ekstraksi Fitur MFCC dan Algoritma Random Forest
 
 **Tugas Mata Kuliah :** Pemrosesan Sinyal Digital
+
+**Dosen Pengampu :** Mr. I Gede Arta Wibawa, S.T., M.Kom.
+
 **Kelompok 5 :**
 
 | Nama | NIM |
