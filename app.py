@@ -25,7 +25,6 @@ from src.config import (
     N_MFCC,
     PROCESSED_DIR,
     RANDOM_STATE,
-    RAW_DIR,
     RESULTS_DIR,
     RF_MAX_FEATURES,
     SR_TARGET,
@@ -160,7 +159,7 @@ def create_signal_diagnostic_chart(file_path):
     return fig
 
 
-# Render Halaman 1: Klasifikasi Audio (unggah berkas .wav atau sampel uji hold-out)
+# Render Halaman 1: Klasifikasi Audio (mode unggah tunggal berkas .wav)
 def render_classification_page():
     st.title("Klasifikasi Fungsionalitas Gamelan Bali")
     st.caption(
@@ -168,107 +167,61 @@ def render_classification_page():
         f"Random Forest (300 Pohon, max_features='{RF_MAX_FEATURES}') | Audio {DURASI:.0f} dtk @ {SR_TARGET:,} Hz"
     )
 
-    source_mode = st.radio(
-        "Pilih Sumber Audio",
-        ["Unggah Berkas (.wav)", "Sampel Uji Murni (Hold-Out)"],
-        key="audio_source_mode",
-        horizontal=True,
+    uploaded_file = st.file_uploader(
+        "Unggah Berkas Audio Gamelan Bali (.wav)",
+        type=["wav"],
+        key="wav_uploader",
+    )
+    st.caption(
+        f"Sistem memproses audio format WAV (standar {DURASI:.0f} detik pada {SR_TARGET:,} Hz mono) "
+        f"dan secara otomatis memvalidasi berkas rusak, sinyal senyap, atau durasi non-{DURASI:.0f} detik."
     )
 
-    uploaded_file = None
-    selected_sample_path = None
-    selected_sample_name = None
+    if uploaded_file is not None:
+        raw_bytes = uploaded_file.getvalue()
+        st.audio(raw_bytes, format="audio/wav")
 
-    if source_mode == "Unggah Berkas (.wav)":
-        uploaded_file = st.file_uploader(
-            "Unggah berkas rekaman audio Gamelan Bali (.wav)",
-            type=["wav"],
-            key="wav_uploader",
-        )
-        if uploaded_file is not None:
-            st.audio(uploaded_file.getvalue(), format="audio/wav")
-    else:
-        test_meta_path = PROCESSED_DIR / "test_metadata.csv"
-        available_samples = {}
-        if test_meta_path.is_file() and RAW_DIR.is_dir():
-            df_test_meta = pd.read_csv(test_meta_path)
-            for _, row in df_test_meta.iterrows():
-                portable_path = RAW_DIR / str(row["class_label"]) / str(row["file_name"])
-                if portable_path.exists():
-                    available_samples[str(row["file_name"])] = portable_path
-
-        if available_samples:
-            st.info(
-                "Daftar berikut merupakan berkas dari himpunan uji murni (Hold-Out Test) "
-                "yang tidak pernah dilihat model saat pelatihan maupun validasi silang."
-            )
-            sample_options = list(available_samples.keys())
-            selected_sample_name = st.selectbox(
-                "Pilih sampel uji murni (Hold-Out)",
-                options=sample_options,
-                key="sample_selector",
-            )
-            selected_sample_path = available_samples[selected_sample_name]
-            st.audio(str(selected_sample_path), format="audio/wav")
-        else:
-            st.info(
-                "Berkas sampel audio mentah (`dataset/raw/`) tidak tersedia pada lingkungan server ini. "
-                "Silakan gunakan mode 'Unggah Berkas (.wav)' untuk melakukan klasifikasi audio."
-            )
-
-    if st.button("Klasifikasikan Audio", key="btn_classify", type="primary"):
-        if source_mode == "Unggah Berkas (.wav)" and uploaded_file is None:
-            st.error("Silakan unggah berkas audio (.wav) terlebih dahulu sebelum melakukan klasifikasi.")
-            return
-        if source_mode == "Sampel Uji Murni (Hold-Out)" and selected_sample_path is None:
-            st.error("Tidak ada sampel uji yang dapat dipilih.")
-            return
-
-        try:
-            pipeline = get_cached_pipeline()
-            if source_mode == "Unggah Berkas (.wav)":
-                raw_bytes = uploaded_file.getvalue()
+        if st.button("Klasifikasikan Audio", key="btn_classify", type="primary"):
+            try:
+                pipeline = get_cached_pipeline()
                 result = predict_uploaded_bytes(raw_bytes, uploaded_file.name, pipeline)
-            else:
-                result = predict_audio(selected_sample_path, pipeline=pipeline)
-        except (FileNotFoundError, ValueError) as err:
-            st.error(f"Gagal memproses berkas audio: {err}")
-            return
-        except Exception as err:
-            st.error(f"Terjadi kesalahan saat inferensi: {err}")
-            return
+            except (FileNotFoundError, ValueError) as err:
+                st.error(f"Gagal memproses berkas audio: {err}")
+                return
+            except Exception as err:
+                st.error(f"Terjadi kesalahan saat inferensi: {err}")
+                return
 
-        # Tampilkan hasil prediksi utama pada kartu metrik
-        st.subheader("Hasil Klasifikasi")
-        c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Prediksi Kelas", result["pred_class"])
-        c2.metric("Tingkat Keyakinan", f"{result['confidence'] * 100:.2f}%")
-        c3.metric("Margin Probabilitas", f"{result['margin']:.4f}")
-        c4.metric("Waktu Inferensi", f"{result['inference_time_sec']:.4f} dtk")
+            # Tampilkan hasil prediksi utama pada kartu metrik
+            st.subheader("Hasil Klasifikasi")
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("Prediksi Kelas", result["pred_class"])
+            c2.metric("Tingkat Keyakinan", f"{result['confidence'] * 100:.2f}%")
+            c3.metric("Margin Probabilitas", f"{result['margin']:.4f}")
+            c4.metric("Waktu Inferensi", f"{result['inference_time_sec']:.4f} dtk")
 
-        st.markdown(
-            f"**Metadata Berkas:** `{result['file_name']}` | "
-            f"Sample Rate Asli: `{result['orig_sr']} Hz` | "
-            f"Durasi Aktual: `{result['duration_sec']:.2f} detik`"
-        )
+            st.markdown(
+                f"**Metadata Berkas:** `{result['file_name']}` | "
+                f"Sample Rate Asli: `{result['orig_sr']} Hz` | "
+                f"Durasi Aktual: `{result['duration_sec']:.2f} detik`"
+            )
 
-        # Tampilkan seluruh peringatan inferensi secara eksplisit
-        for warn_msg in result["warnings"]:
-            st.warning(warn_msg)
+            # Tampilkan seluruh peringatan inferensi secara eksplisit
+            for warn_msg in result["warnings"]:
+                st.warning(warn_msg)
 
-        # Tampilkan grafik distribusi probabilitas kelas
-        fig_prob = create_probability_chart(result["prob_hiburan"], result["prob_upacara"])
-        st.pyplot(fig_prob)
-        plt.close(fig_prob)
+            # Tampilkan grafik distribusi probabilitas kelas
+            fig_prob = create_probability_chart(result["prob_hiburan"], result["prob_upacara"])
+            st.pyplot(fig_prob)
+            plt.close(fig_prob)
 
-        # Tampilkan visualisasi diagnostik sinyal di dalam expander
-        with st.expander("Visualisasi Sinyal Audio (Waveform & Spektrum FFT)"):
-            if source_mode == "Unggah Berkas (.wav)":
+            # Tampilkan visualisasi diagnostik sinyal di dalam expander dengan pembersihan file temp
+            with st.expander("Visualisasi Sinyal Audio (Waveform & Spektrum FFT)"):
                 tmp_diag = None
                 try:
                     suffix = Path(uploaded_file.name).suffix or ".wav"
                     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tf_diag:
-                        tf_diag.write(uploaded_file.getvalue())
+                        tf_diag.write(raw_bytes)
                         tmp_diag = Path(tf_diag.name)
                     fig_sig = create_signal_diagnostic_chart(tmp_diag)
                     st.pyplot(fig_sig)
@@ -276,10 +229,6 @@ def render_classification_page():
                 finally:
                     if tmp_diag is not None:
                         tmp_diag.unlink(missing_ok=True)
-            else:
-                fig_sig = create_signal_diagnostic_chart(selected_sample_path)
-                st.pyplot(fig_sig)
-                plt.close(fig_sig)
 
 
 # Render Halaman 2: Evaluasi Model (metrik CV vs Hold-Out, GridSearchCV, 6 grafik, dan prediksi uji)

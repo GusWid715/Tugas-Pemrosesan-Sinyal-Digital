@@ -127,23 +127,12 @@ def main():
         assert df_test_meta is not None and df_test_pred is not None, "Metadata/prediksi uji tidak tersedia"
         at = AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=30).run()
         assert len(at.exception) == 0, f"Exception render awal: {at.exception}"
-        log("[OK] Render awal UI  : Halaman 'Klasifikasi Audio' tampil dengan 0 exception")
 
-        # Alihkan sumber audio ke Sampel Uji Murni lalu klik tombol Klasifikasikan Audio
-        at.radio(key="audio_source_mode").set_value("Sampel Uji Murni (Hold-Out)").run()
-        assert len(at.exception) == 0, f"Exception saat pilih sumber sampel: {at.exception}"
-        selected_name = at.selectbox(key="sample_selector").value
-        expected_row = df_test_pred[df_test_pred["file_name"] == selected_name].iloc[0]
-
-        at.button(key="btn_classify").click().run()
-        assert len(at.exception) == 0, f"Exception saat klik klasifikasi: {at.exception}"
-
-        metric_map = {m.label: m.value for m in at.metric}
-        assert "Prediksi Kelas" in metric_map, f"Metrik 'Prediksi Kelas' tidak ditemukan: {metric_map}"
-        assert metric_map["Prediksi Kelas"] == expected_row["pred_class"], (
-            f"Prediksi UI '{metric_map['Prediksi Kelas']}' != '{expected_row['pred_class']}'"
-        )
-        log(f"[OK] Klasifikasi UI  : sampel '{selected_name}' -> Prediksi='{metric_map['Prediksi Kelas']}' (cocok dengan test_predictions.csv)")
+        # Pastikan widget radio 'audio_source_mode' sudah dihapus (mode upload-only murni)
+        radio_keys = [r.key for r in at.radio]
+        assert "audio_source_mode" not in radio_keys, f"Radio 'audio_source_mode' masih ada: {radio_keys}"
+        log("[OK] Render awal UI  : Halaman 'Klasifikasi Audio' (Upload-Only) tampil dengan 0 exception")
+        log("[OK] Verifikasi UI   : widget radio 'audio_source_mode' sudah tidak ada di halaman")
 
         # Alihkan navigasi sidebar ke Halaman Evaluasi Model
         at.sidebar.radio(key="nav_page").set_value("Evaluasi Model").run()

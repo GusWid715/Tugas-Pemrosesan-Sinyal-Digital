@@ -122,7 +122,7 @@ streamlit run app.py
 ### Catatan Deployment Streamlit Cloud
 
 - Aplikasi aktif pada tautan [https://tugas-pemrosesan-sinyal-digital-kelompok5.streamlit.app/](https://tugas-pemrosesan-sinyal-digital-kelompok5.streamlit.app/) dengan `packages.txt` (`libsndfile1`) dan `requirements.txt` berbasis batas versi `>=` agar *prebuilt wheel* terpasang cepat pada Python 3.13 maupun Python 3.14.
-- Karena direktori `dataset/raw/` tidak disertakan di repositori GitHub (diabaikan melalui `.gitignore`), pengguna pada aplikasi daring dapat langsung menguji model melalui mode **"Unggah Berkas (.wav)"** pada halaman **Klasifikasi Audio**, sedangkan halaman **Evaluasi Model** tetap menampilkan seluruh metrik dan 6 grafik evaluasi dari folder `results/`.
+- Karena direktori `dataset/raw/` tidak disertakan di repositori GitHub (diabaikan melalui `.gitignore`), pengguna dapat langsung mengunggah berkas rekaman `.wav` pada halaman **Klasifikasi Audio**, sedangkan halaman **Evaluasi Model** tetap menampilkan seluruh metrik dan 6 grafik evaluasi dari folder `results/`.
 - Berkas `dataset/processed/train_features.csv` dan `dataset/processed/test_features.csv` disertakan sebagai data fitur final sekaligus *fallback* pemuatan model otomatis apabila versi `scikit-learn` server berbeda dari lingkungan pelatihan lokal.
 
 ---

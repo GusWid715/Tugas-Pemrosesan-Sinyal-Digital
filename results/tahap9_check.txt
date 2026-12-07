@@ -1,7 +1,7 @@
 ============================================================
 VALIDASI TAHAP 9: APLIKASI STREAMLIT APP.PY & UI TEST
 ============================================================
-Waktu Eksekusi   : 2026-12-05 11:59:22
+Waktu Eksekusi   : 2026-12-07 21:52:18
 Versi Python     : 3.13.2
 Versi Streamlit  : 1.65.0
 
@@ -15,8 +15,8 @@ Versi Streamlit  : 1.65.0
 [OK] Edge-case senyap: WAV senyap 2 detik mengangkat ValueError
 
 --- 3. End-to-End UI Test (streamlit.testing.v1.AppTest) ---
-[OK] Render awal UI  : Halaman 'Klasifikasi Audio' tampil dengan 0 exception
-[OK] Klasifikasi UI  : sampel 'angklungklentangan_008.wav' -> Prediksi='Upacara' (cocok dengan test_predictions.csv)
+[OK] Render awal UI  : Halaman 'Klasifikasi Audio' (Upload-Only) tampil dengan 0 exception
+[OK] Verifikasi UI   : widget radio 'audio_source_mode' sudah tidak ada di halaman
 [OK] Evaluasi UI     : Halaman 'Evaluasi Model' tampil (0 exception, metrik 70.00% & 0.8484 terverifikasi)
 [OK] Filter error UI : Checkbox 'chk_errors_only' aktif dengan 0 exception
 

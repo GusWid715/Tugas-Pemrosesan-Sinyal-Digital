@@ -125,7 +125,7 @@ Augmentasi diterapkan **hanya pada 80 berkas data latih** setelah *train-test sp
 
 ## 11. Finalisasi Repositori & Deployment Readiness (Tahap 10)
 
-- **Portabilitas & Deployment**: `app.py` membangun path sampel uji secara portabel via `RAW_DIR / class_label / file_name` dengan fallback ramah saat `dataset/raw/` tidak tersedia di server. `packages.txt` menyediakan `libsndfile1`, `requirements.txt` mengunci versi seluruh pustaka, dan `.gitignore` mengecualikan `dataset/raw/` serta `dataset/processed/` sambil tetap menyertakan `models/rf_pipeline.joblib` dan artefak `results/`.
+- **Portabilitas & Deployment**: Halaman *Klasifikasi Audio* pada `app.py` menggunakan mode unggah tunggal (*Upload-Only Murni*) untuk berkas `.wav` tanpa ketergantungan pada `dataset/raw/`. `packages.txt` menyediakan `libsndfile1`, `requirements.txt` kompatibel Python 3.13+, dan `.gitignore` mengecualikan `dataset/raw/` sambil menyertakan `dataset/processed/train_features.csv`, `test_features.csv`, `models/rf_pipeline.joblib`, dan artefak `results/`.
 - **Dokumentasi & Sinkronisasi**: `README.md` disusun secara faktual beserta identitas Kelompok 5, `checks/check_tahap1.py` disinkronkan ke 28 konstanta baku, dan validasi menyeluruh dijalankan melalui `checks/check_tahap10.py` (`results/tahap10_check.txt`).
 
 ---
