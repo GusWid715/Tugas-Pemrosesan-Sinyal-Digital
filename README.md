@@ -12,6 +12,8 @@
 | Jesika Emiya Pepayosa Br Sembiring | 2308561038 |
 | Maria Dorteah Rumpumbo | 2308561143 |
 
+**Demo Aplikasi Web (Streamlit Cloud) :** [https://tugas-pemrosesan-sinyal-digital-kelompok5.streamlit.app/](https://tugas-pemrosesan-sinyal-digital-kelompok5.streamlit.app/)
+
 ---
 
 ## Ringkasan Proyek dan Metodologi
@@ -39,7 +41,7 @@ program/
 │   └── check_tahap1.py .. check_tahap10.py  # Skrip validasi bertahap
 ├── dataset/
 │   ├── raw/                        # Audio mentah (diabaikan di Git)
-│   └── processed/                  # Metadata dan CSV fitur (diabaikan di Git)
+│   └── processed/                  # Berkas fitur final (train_features.csv & test_features.csv)
 ├── models/
 │   └── rf_pipeline.joblib          # Model Pipeline terlatih siap inferensi
 ├── notebooks/
@@ -67,7 +69,7 @@ program/
 ├── packages.txt                    # Paket sistem Linux (libsndfile1) untuk Streamlit Cloud
 ├── predict.py                      # Skrip CLI inferensi audio tunggal atau direktori
 ├── README.md
-├── requirements.txt                # Versi terkunci ketergantungan Python
+├── requirements.txt                # Ketergantungan Python (kompatibel Python 3.13 dan 3.14)
 └── train.py                        # Skrip utama orkestrasi pelatihan end-to-end
 ```
 
@@ -108,15 +110,20 @@ python predict.py path/ke/audio.wav --json
 
 ### 4. Aplikasi Antarmuka Web Streamlit (`app.py`)
 
+Akses langsung versi daring yang sudah ter-deploy di Streamlit Community Cloud:
+[https://tugas-pemrosesan-sinyal-digital-kelompok5.streamlit.app/](https://tugas-pemrosesan-sinyal-digital-kelompok5.streamlit.app/)
+
+Atau jalankan secara lokal:
+
 ```bash
 streamlit run app.py
 ```
 
 ### Catatan Deployment Streamlit Cloud
 
-- Pilih versi **Python 3.13** pada pengaturan *Advanced settings* di Streamlit Community Cloud.
-- Pastikan berkas `packages.txt` (berisi `libsndfile1`) dan `requirements.txt` berada di direktori root repositori agar `soundfile` dan seluruh pustaka terpasang tanpa galat pada lingkungan Linux.
-- Karena direktori `dataset/raw/` dan `dataset/processed/` tidak disertakan di repositori GitHub (diabaikan melalui `.gitignore`), pengguna pada aplikasi daring dapat langsung menguji model melalui mode **"Unggah Berkas (.wav)"** pada halaman **Klasifikasi Audio**, sedangkan halaman **Evaluasi Model** tetap menampilkan seluruh metrik dan 6 grafik evaluasi dari folder `results/`.
+- Aplikasi aktif pada tautan [https://tugas-pemrosesan-sinyal-digital-kelompok5.streamlit.app/](https://tugas-pemrosesan-sinyal-digital-kelompok5.streamlit.app/) dengan `packages.txt` (`libsndfile1`) dan `requirements.txt` berbasis batas versi `>=` agar *prebuilt wheel* terpasang cepat pada Python 3.13 maupun Python 3.14.
+- Karena direktori `dataset/raw/` tidak disertakan di repositori GitHub (diabaikan melalui `.gitignore`), pengguna pada aplikasi daring dapat langsung menguji model melalui mode **"Unggah Berkas (.wav)"** pada halaman **Klasifikasi Audio**, sedangkan halaman **Evaluasi Model** tetap menampilkan seluruh metrik dan 6 grafik evaluasi dari folder `results/`.
+- Berkas `dataset/processed/train_features.csv` dan `dataset/processed/test_features.csv` disertakan sebagai data fitur final sekaligus *fallback* pemuatan model otomatis apabila versi `scikit-learn` server berbeda dari lingkungan pelatihan lokal.
 
 ---
 
