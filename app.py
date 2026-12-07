@@ -24,19 +24,32 @@ from src.config import (
     EVAL_FIGURES_DIR,
     N_MFCC,
     PROCESSED_DIR,
+    RANDOM_STATE,
     RAW_DIR,
     RESULTS_DIR,
     RF_MAX_FEATURES,
     SR_TARGET,
 )
+from src.features import get_feature_names
 from src.inference import load_trained_pipeline, predict_audio
+from src.model import build_pipeline
 from src.preprocessing import load_and_normalize_audio
 
 
-# Muat model pipeline terlatih satu kali dengan cache resource Streamlit
+# Muat model pipeline terlatih dengan fallback refit cepat jika versi sklearn server berbeda
 @st.cache_resource
 def get_cached_pipeline():
-    return load_trained_pipeline()
+    try:
+        return load_trained_pipeline()
+    except Exception:
+        train_feat_csv = PROCESSED_DIR / "train_features.csv"
+        if not train_feat_csv.is_file():
+            raise
+        df_tr = pd.read_csv(train_feat_csv)
+        pipe = build_pipeline(random_state=RANDOM_STATE, max_features=RF_MAX_FEATURES)
+        pipe.set_params(rf__n_estimators=300, rf__max_depth=None, rf__min_samples_leaf=5)
+        pipe.fit(df_tr[get_feature_names()], df_tr["label"].to_numpy(dtype=np.int64))
+        return pipe
 
 
 # Simpan bytes unggahan ke file temp, tutup handle, prediksi, lalu hapus file temp

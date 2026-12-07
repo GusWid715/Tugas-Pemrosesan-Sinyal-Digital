@@ -95,8 +95,8 @@ def main():
         assert "libsndfile1" in pkg_lines, "packages.txt tidak memuat libsndfile1"
 
         req_lines = [ln.strip() for ln in (PROJECT_ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines() if ln.strip()]
-        assert "scikit-learn==1.7.0" in req_lines, "requirements.txt tidak mengunci scikit-learn==1.7.0"
-        assert "streamlit==1.65.0" in req_lines, "requirements.txt tidak mengunci streamlit==1.65.0"
+        assert any(ln.startswith("scikit-learn") and "1.7.0" in ln for ln in req_lines), "requirements.txt tidak memuat batas scikit-learn 1.7.0"
+        assert any(ln.startswith("streamlit") and "1.65.0" in ln for ln in req_lines), "requirements.txt tidak memuat batas streamlit 1.65.0"
 
         gi_lines = [ln.strip() for ln in (PROJECT_ROOT / ".gitignore").read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.strip().startswith("#")]
         assert "dataset/raw/" in gi_lines, ".gitignore tidak mengabaikan dataset/raw/"
